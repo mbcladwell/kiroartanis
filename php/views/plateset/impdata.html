@@ -1,0 +1,35 @@
+<?php include __DIR__ . '/../layout/header.php'; ?>
+<div class="container">
+  <h2>Select Data File For Import into PS-<?= htmlspecialchars($psid) ?></h2><br>
+  <form action="/plateset/impdataaction" method="POST" enctype="multipart/form-data">
+    <p>Select a tab-delimited data file. PS-<?= htmlspecialchars($psid) ?> contains <?= htmlspecialchars($numPlates) ?> plates in <?= htmlspecialchars($format) ?> well format requiring <?= htmlspecialchars($rowsNeeded) ?> rows of data.</p>
+    <pre>plate	well	response
+1	1	0.0169565720739546
+1	2	0.0851872146156393 ....</pre>
+    <div class="custom-file">
+      <input type="file" accept=".txt" class="custom-file-input" id="myfile" name="myfile">
+      <label class="custom-file-label" for="myfile">Choose file</label>
+    </div><br><br>
+    <button type="submit" class="btn btn-primary">Submit</button>
+    <input type="hidden" id="datatransfer" name="datatransfer">
+    <input type="hidden" id="psid" name="psid" value="<?= htmlspecialchars($psid) ?>">
+    <input type="hidden" id="num-plates" name="num-plates" value="<?= htmlspecialchars($numPlates) ?>">
+    <input type="hidden" id="format" name="format" value="<?= htmlspecialchars($format) ?>">
+    <input type="hidden" id="rows-needed" name="rows-needed" value="<?= htmlspecialchars($rowsNeeded) ?>">
+    <input type="hidden" id="descr" name="descr" value="<?= htmlspecialchars($descr) ?>">
+    <input type="hidden" id="ps-descr" name="ps-descr" value="<?= htmlspecialchars($psDescr) ?>">
+    <input type="hidden" id="control-loc" name="control-loc" value="<?= htmlspecialchars($controlLoc) ?>">
+    <input type="hidden" id="lyt-sys-name" name="lyt-sys-name" value="<?= htmlspecialchars($lytSysName) ?>">
+    <input type="hidden" id="lyt-name" name="lyt-name" value="<?= htmlspecialchars($lytName) ?>">
+  </form>
+  <script>
+  $('#myfile').on('change', function() {
+    var fileName = $(this).val();
+    $(this).next('.custom-file-label').html(fileName);
+    var reader = new FileReader();
+    reader.onload = function(e) { document.getElementById('datatransfer').value = e.target.result; };
+    reader.readAsText(this.files[0]);
+  });
+  </script>
+</div>
+<?php include __DIR__ . '/../layout/footer.php'; ?>

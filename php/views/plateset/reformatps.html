@@ -1,0 +1,55 @@
+<?php include __DIR__ . '/../layout/header.php'; ?>
+<div class="container">
+  <h2>Reformat Plate Set PS-<?= htmlspecialchars($srcpsid) ?></h2>
+  <form action="/plateset/reformatconfirm" method="post">
+    <div class="form-row">
+      <div class="form-group col-md-6"><label>Date:</label> <b>&nbsp;<?= htmlspecialchars($today) ?></b></div>
+      <div class="form-group col-md-6"><label>Owner:</label> <b>&nbsp;<?= htmlspecialchars($username) ?></b></div>
+    </div>
+    <hr>
+    <h4 class="text-center">Source Plate Set PS-<?= htmlspecialchars($srcpsid) ?></h4>
+    <div class="form-row">
+      <div class="form-group col-md-6"><label>Total plates:</label> <b>&nbsp;<?= htmlspecialchars($srcnplates) ?></b>
+        <input type="hidden" name="srcnplates" value="<?= htmlspecialchars($srcnplates) ?>">
+      </div>
+      <div class="form-group col-md-6"><label>Format:</label> <b>&nbsp;<?= htmlspecialchars($srcformat) ?></b></div>
+    </div>
+    <div class="form-group"><label>Sample Layout:</label> <b>&nbsp;<?= $srcspllyttxt ?></b></div>
+    <hr>
+    <h4 class="text-center">Destination (Reformatted) Plate Set</h4>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="destname">New Plate Set Name:</label>
+        <input type="text" id="destname" name="destname" class="form-control" required>
+      </div>
+      <div class="form-group col-md-6">
+        <label for="destdescr">New Plate Set Description:</label>
+        <input type="text" id="destdescr" name="destdescr" class="form-control" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="desttype">New Plate Set Type:</label>
+        <select name="desttype" id="desttype" class="custom-select"><?= $plateTypes ?></select>
+      </div>
+      <div class="form-group col-md-6"><label>New Format: <b><?= htmlspecialchars($destformat) ?> well</b></label></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="destsamprep">Sample Replication:</label>
+        <select name="destsamprep" id="destsamprep" class="custom-select">
+          <option value="1">1</option><option value="2">2</option><option value="4">4</option>
+        </select>
+      </div>
+      <div class="form-group col-md-6">
+        <label for="desttargrep">Target Replication:</label>
+        <select name="desttargrep" id="desttargrep" class="custom-select"><option value="0">--Select--</option></select>
+      </div>
+    </div>
+    <input type="hidden" name="srclytid" value="<?= $srclytidq ?>">
+    <input type="hidden" name="destformat" value="<?= $destformatq ?>">
+    <input type="hidden" name="srcpsid" value="<?= $srcpsidq ?>">
+    <input type="submit" class="btn btn-primary" value="Submit">
+  </form>
+</div>
+<?php include __DIR__ . '/../layout/footer.php'; ?>

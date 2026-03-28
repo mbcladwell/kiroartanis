@@ -1,0 +1,36 @@
+<?php include __DIR__ . '/../layout/header.php'; ?>
+<div class="container">
+  <h2>Add a Plate Set To Project PRJ-<?= htmlspecialchars($prjid) ?> (Contd)</h2>
+  <form action="/plateset/addaction" method="post">
+    <div class="form-group"><label>Plate Set Name:</label> <b>&nbsp;<?= htmlspecialchars($psname) ?></b></div>
+    <div class="form-group"><label>Description:</label> <b>&nbsp;<?= htmlspecialchars($psdescr) ?></b></div>
+    <div class="form-row">
+      <div class="form-group col-md-6"><label>Number of Plates:</label> <b>&nbsp;<?= htmlspecialchars($numplates) ?></b></div>
+      <div class="form-group col-md-6"><label>Plate Format:</label> <b>&nbsp;<?= htmlspecialchars($format) ?></b></div>
+    </div>
+    <div class="form-group"><label>Plate Type:</label> <b>&nbsp;<?= htmlspecialchars($plttype) ?></b></div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="samplelyt">Sample Layout:</label>
+        <select name="samplelyt" class="custom-select" id="samplelyt"><?= $sampleLayouts ?></select>
+      </div>
+      <div class="form-group col-md-6">
+        <label for="trglyt">Target Layout:</label> <small><?= htmlspecialchars($trgDesc) ?></small>
+        <select class="custom-select" id="trglyt" name="trglyt"><?= $targetLayouts ?></select>
+      </div>
+    </div>
+    <input type="hidden" id="prjid" name="prjid" value="<?= $prjidq ?>">
+    <input type="hidden" id="psname" name="psname" value="<?= $psnameq ?>">
+    <input type="hidden" id="psdescr" name="psdescr" value="<?= $psdescrq ?>">
+    <input type="hidden" id="format" name="format" value="<?= $formatq ?>">
+    <input type="hidden" id="plttypeid" name="plttypeid" value="<?= $plttypeidq ?>">
+    <input type="hidden" id="numplates" name="numplates" value="<?= $numplatesq ?>">
+    <input type="hidden" id="plttype" name="plttype" value="<?= $plttypeq ?>">
+    <input type="submit" class="btn btn-primary" value="Confirm" id="importButton">
+  </form>
+</div>
+<script>
+var plttype = document.getElementById('plttype').value;
+document.getElementById('trglyt').disabled = (plttype !== 'assay');
+</script>
+<?php include __DIR__ . '/../layout/footer.php'; ?>

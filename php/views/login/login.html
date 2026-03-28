@@ -1,0 +1,22 @@
+<?php include __DIR__ . '/../layout/loginheader.php'; ?>
+<div class="container">
+  <h1>Login</h1>
+  <p style="color:red"><?= htmlspecialchars($loginFailed) ?></p>
+  <label>Contact <a href="mailto:info@labsolns.com">Laboratory Automation Solutions</a> for options that will allow a more thorough evaluation.</label>
+  <form action="/auth" method="post">
+    <div class="form-row mt-2">
+      <label for="lnuser">Username:</label>
+      <input type="text" class="form-control" id="lnuser" name="lnuser">
+    </div>
+    <div class="form-row mt-2">
+      <label for="passwd">Password:</label>
+      <input type="password" class="form-control" id="passwd" name="passwd">
+    </div>
+    <br>
+    <div class="form-row">
+      <input type="submit" class="btn btn-primary" value="Submit">
+    </div>
+    <input type="hidden" id="destination" name="destination" value="<?= $destinationq ?>">
+  </form>
+</div>
+<?php include __DIR__ . '/../layout/footer.php'; ?>

@@ -1,0 +1,41 @@
+<?php include __DIR__ . '/../layout/header.php'; ?>
+<div class="container">
+  <h1>Group Plate Sets</h1>
+  <form action="/plateset/createbygroup" method="post">
+    <div class="form-row">
+      <div class="form-group col-md-6"><label>Date:</label> <b>&nbsp;<?= htmlspecialchars($today) ?></b></div>
+      <div class="form-group col-md-6"><label>Owner:</label> <b>&nbsp;<?= htmlspecialchars($username) ?></b></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="psname">New Plate Set Name:</label>
+        <input type="text" id="psname" name="psname" class="form-control" required>
+      </div>
+      <div class="form-group col-md-6">
+        <label for="descr">New Plate Set Description:</label>
+        <input type="text" id="descr" name="descr" class="form-control" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-12"><label>Plate Set ID (# plates):</label> <b>&nbsp;<?= htmlspecialchars($psNumText) ?></b></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6"><label>Total plates:</label> <b>&nbsp;<?= htmlspecialchars($totPlates) ?></b>
+        <input type="hidden" id="totplates" name="totplates" value="<?= $totplatesq ?>">
+      </div>
+      <div class="form-group col-md-6"><label>Format:</label> <b>&nbsp;<?= htmlspecialchars($format) ?></b>
+        <input type="hidden" id="format" name="format" value="<?= $formatq ?>">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-12"><label>Sample Layout:</label> <b>&nbsp;<?= $lytTxt ?></b></div>
+    </div>
+    <div class="form-group">
+      <label for="type">Plate Type:</label>
+      <select name="type" id="type" class="custom-select"><?= $plateTypes ?></select>
+    </div>
+    <input type="hidden" id="lytid" name="lytid" value="<?= $lytidq ?>">
+    <input type="submit" class="btn btn-primary" value="Confirm and submit">
+  </form>
+</div>
+<?php include __DIR__ . '/../layout/footer.php'; ?>

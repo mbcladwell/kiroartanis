@@ -1,0 +1,97 @@
+<?php include __DIR__ . '/../layout/header.php'; ?>
+<div class="container">
+  <form id="edit_psform">
+    <div class="row">
+      <div class="col"><h2>Plate Sets for PRJ-<?= htmlspecialchars($prjid) ?></h2></div>
+      <div class="col">
+        <div class="dropdown dropright">
+          <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">&#9881;</button>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="#" onclick="addPlateSet()">Add to PRJ-<?= htmlspecialchars($prjid) ?></a>
+            <a class="dropdown-item" href="#" onclick="editPlateSet()">Edit</a>
+            <a class="dropdown-item" href="#" onclick="groupPlateSet()">Group</a>
+            <a class="dropdown-item" href="#" onclick="reformatPlateSet()">Reformat</a>
+            <a class="dropdown-item" href="#" onclick="worklist()">Worklist</a>
+            <div class="dropdown-header">Import</div>
+            <a class="dropdown-item" href="#" onclick="importPlateSetData()">Assay Data</a>
+            <a class="dropdown-item" href="#" onclick="importaccs()">Accessions</a>
+            <a class="dropdown-item" href="#" onclick="importbc()">Barcodes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <table id="pstable" class="table table-striped table-bordered">
+      <thead><tr><th>&#10003;</th><th>Plate Set</th><th>Name</th><th>Description</th><th>Type</th><th>Count</th><th>Format</th><th>Layout ID</th><th>Sample Replicates</th><th>Worklists</th></tr></thead>
+      <tbody><?= $body ?></tbody>
+    </table>
+    <input type="hidden" name="prjid" id="prjid" value="<?= $prjidq ?>">
+  </form>
+  <br><hr>
+  <h2>Assay Runs for PRJ-<?= htmlspecialchars($prjid) ?></h2>
+  <table id="artable" class="table table-striped table-bordered">
+    <thead><tr><th>Assay Run</th><th>Name</th><th>Description</th><th>Type</th><th>Layout</th><th>Layout Name</th></tr></thead>
+    <tbody><?= $assayRuns ?></tbody>
+  </table>
+  <br><hr>
+  <h2>Hit Lists for PRJ-<?= htmlspecialchars($prjid) ?></h2>
+  <table id="hltable" class="table table-striped table-bordered">
+    <thead><tr><th>Assay Run</th><th>AR Name</th><th>Assay Type</th><th>Hit List</th><th>HL Name</th><th>Description</th><th>Number of Hits</th></tr></thead>
+    <tbody><?= $hitLists ?></tbody>
+  </table>
+</div>
+<script>
+function getChecked(name) {
+  return document.querySelector('input[name="' + name + '"]:checked');
+}
+function addPlateSet() {
+  var f = document.getElementById('edit_psform');
+  f.setAttribute('action', '/plateset/add?format=96&type=master&prjid=<?= htmlspecialchars($prjid) ?>');
+  f.setAttribute('method', 'GET'); f.submit();
+}
+function editPlateSet() {
+  var sel = getChecked('plateset-id');
+  if (!sel) { alert('Please select a plate set.'); return; }
+  var f = document.getElementById('edit_psform');
+  f.setAttribute('action', '/plateset/editps'); f.setAttribute('method', 'POST'); f.submit();
+}
+function groupPlateSet() {
+  var f = document.getElementById('edit_psform');
+  f.setAttribute('action', '/plateset/group'); f.setAttribute('method', 'POST'); f.submit();
+}
+function reformatPlateSet() {
+  var sel = getChecked('plateset-id');
+  if (!sel) { alert('Please select a plate set.'); return; }
+  var f = document.getElementById('edit_psform');
+  f.setAttribute('action', '/plateset/reformat'); f.setAttribute('method', 'POST'); f.submit();
+}
+function worklist() {
+  var sel = getChecked('plateset-id');
+  if (!sel) { alert('Please select a plate set.'); return; }
+  var parts = sel.value.split('+');
+  var wl = parts[5];
+  if (!wl || wl === '0') { alert('No worklist for this plate set.'); return; }
+  var f = document.getElementById('edit_psform');
+  var h = document.createElement('input'); h.type='hidden'; h.name='wl'; h.value=wl;
+  f.appendChild(h);
+  f.setAttribute('action', '/plateset/worklist'); f.setAttribute('method', 'POST'); f.submit();
+}
+function importPlateSetData() {
+  var f = document.getElementById('edit_psform');
+  f.setAttribute('action', '/plateset/importpsdata'); f.setAttribute('method', 'POST'); f.submit();
+}
+function importaccs() {
+  var f = document.getElementById('edit_psform');
+  f.setAttribute('action', '/plateset/importaccs'); f.setAttribute('method', 'POST'); f.submit();
+}
+function importbc() {
+  var f = document.getElementById('edit_psform');
+  f.setAttribute('action', '/plateset/importbc'); f.setAttribute('method', 'POST'); f.submit();
+}
+function handleChkbxClick() {}
+$(document).ready(function() {
+  $('#pstable').DataTable({ dom: 'lBfrtip', buttons: ['copyHtml5','excelHtml5','csvHtml5','pdfHtml5'] });
+  $('#artable').DataTable({ dom: 'lBfrtip', buttons: ['copyHtml5','excelHtml5','csvHtml5','pdfHtml5'] });
+  $('#hltable').DataTable({ dom: 'lBfrtip', buttons: ['copyHtml5','excelHtml5','csvHtml5','pdfHtml5'] });
+});
+</script>
+<?php include __DIR__ . '/../layout/footer.php'; ?>

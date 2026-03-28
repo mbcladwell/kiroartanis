@@ -1,0 +1,31 @@
+<?php include __DIR__ . '/../layout/header.php'; ?>
+<div class="container">
+  <h2>Select Barcode ID File For Import into PS-<?= htmlspecialchars($psid) ?></h2><br>
+  <label>Plate Set Name: <b><?= $psnameq ?></b></label><br>
+  <label>Description: <b><?= $descrq ?></b></label><br><br>
+  <form action="/plateset/impbcaction" method="POST">
+    <p>PS-<?= htmlspecialchars($psid) ?> contains <?= $numPlatesq ?> plates requiring <?= $numPlatesq ?> rows of data.</p>
+    <pre>plate	barcode.id
+1	LN000001
+2	LN000002 ....</pre>
+    <div class="custom-file">
+      <input type="file" accept=".txt" class="custom-file-input" id="myfile" name="myfile">
+      <label class="custom-file-label" for="myfile">Choose file</label>
+    </div><br><br>
+    <button type="submit" class="btn btn-primary">Submit</button>
+    <input type="hidden" id="datatransfer" name="datatransfer">
+    <input type="hidden" name="psid" value="<?= $psidq ?>">
+    <input type="hidden" name="num-plates" value="<?= $numPlatesq ?>">
+    <input type="hidden" name="psname" value="<?= $psnameq ?>">
+    <input type="hidden" name="descr" value="<?= $descrq ?>">
+  </form>
+  <script>
+  $('#myfile').on('change', function() {
+    $(this).next('.custom-file-label').html($(this).val());
+    var reader = new FileReader();
+    reader.onload = function(e) { document.getElementById('datatransfer').value = e.target.result; };
+    reader.readAsText(this.files[0]);
+  });
+  </script>
+</div>
+<?php include __DIR__ . '/../layout/footer.php'; ?>

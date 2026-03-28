@@ -1,0 +1,35 @@
+<?php include __DIR__ . '/../layout/header.php'; ?>
+<div class="container">
+  <h2>Add a Plate Set To Project PRJ-<?= htmlspecialchars($prjid) ?></h2>
+  <form action="/plateset/addstep2" method="post">
+    <div class="form-group">
+      <label for="psname">Plate Set Name:</label>
+      <input type="text" class="form-control" id="psname" name="psname" required>
+    </div>
+    <div class="form-group">
+      <label for="psdescr">Description:</label>
+      <input type="text" class="form-control" id="psdescr" name="psdescr" required>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="numplates">Number of Plates (<?= htmlspecialchars($allowedplates) ?> max):</label>
+        <input type="text" class="form-control" id="numplates" name="numplates" required>
+      </div>
+      <div class="form-group col-md-6">
+        <label for="format">Plate Format:</label>
+        <select name="format" class="custom-select" id="format">
+          <option value="96">96</option>
+          <option value="384">384</option>
+          <option value="1536">1536</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="type">Plate Type:</label>
+      <select name="type" class="custom-select" id="type"><?= $plateTypes ?></select>
+    </div>
+    <input type="hidden" id="allowedplates" name="allowedplates" value="<?= $allowedplatesq ?>">
+    <input type="submit" class="btn btn-primary" value="Submit" id="importButton">
+  </form>
+</div>
+<?php include __DIR__ . '/../layout/footer.php'; ?>

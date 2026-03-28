@@ -1,0 +1,84 @@
+<?php include __DIR__ . '/../layout/header.php'; ?>
+<div class="container">
+  <h1>Import Data for PS-<?= htmlspecialchars($psid) ?></h1>
+  <form action="/plateset/impassdatadb" method="POST">
+    <div class="form-row">
+      <div class="form-group col-md-12"><label>Plate set description: <b><?= htmlspecialchars($psDescr) ?></b></label></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6"><label>Format: <b><?= htmlspecialchars($format) ?></b></label></div>
+      <div class="form-group col-md-6"><label>Number of plates: <b><?= htmlspecialchars($numPlates) ?></b></label></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6"><label>Plate Layout: <b><?= htmlspecialchars($lytTxt) ?></b></label></div>
+      <div class="form-group col-md-6"><label>Control location: <b><?= htmlspecialchars($controlLoc) ?></b></label></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="assayname">Assay Run Name</label>
+        <input type="text" class="form-control" id="assayname" name="assayname">
+      </div>
+      <div class="form-group col-md-6">
+        <label for="assay-descr">Assay Run Description</label>
+        <input type="text" class="form-control" id="assay-descr" name="assay-descr">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="assay-type">Assay type:</label>
+        <select class="custom-select" id="assay-type" name="assay-type">
+          <option selected>Choose...</option>
+          <option value="ELISA">ELISA</option><option value="Octet">Octet</option>
+          <option value="SNP">SNP</option><option value="HCS">HCS</option>
+          <option value="HTRF">HTRF</option><option value="FACS">FACS</option>
+        </select>
+      </div>
+      <div class="form-group col-md-6">
+        <label for="algorithm">Auto Hit Selection Algorithm:</label>
+        <select class="custom-select" id="algorithm" name="algorithm" onchange="algSelection(event)">
+          <option value="0" selected>None</option>
+          <option value="1">Top N</option>
+          <option value="2">mean(background) + 2SD</option>
+          <option value="3">mean(background) + 3SD</option>
+          <option value="4">&gt;0% enhanced</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="hlname">Hit List Name</label>
+        <input type="text" class="form-control" id="hlname" name="hlname" disabled>
+      </div>
+      <div class="form-group col-md-6">
+        <label for="hldescr">Hit List Description</label>
+        <input type="text" class="form-control" id="hldescr" name="hldescr" disabled>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="nhits">Number of desired hits:</label>
+        <input type="text" class="form-control" id="nhits" name="nhits" disabled>
+      </div>
+    </div>
+    <input type="hidden" name="format" value="<?= htmlspecialchars($format) ?>">
+    <input type="hidden" name="lytsysname" value="<?= htmlspecialchars($lytSysName) ?>">
+    <input type="hidden" name="controlloc" value="<?= htmlspecialchars($controlLoc) ?>">
+    <input type="hidden" name="numplates" value="<?= htmlspecialchars($numPlates) ?>">
+    <input type="hidden" name="psid" value="<?= htmlspecialchars($psid) ?>">
+    <input type="hidden" name="ps-descr" value="<?= htmlspecialchars($psDescr) ?>">
+    <input type="hidden" name="datafile" value="<?= htmlspecialchars($tempFile) ?>">
+    <input type="submit" class="btn btn-primary" value="Import Data" id="importButton">
+  </form>
+</div>
+<script>
+function algSelection(e) {
+  var v = e.target.value;
+  var hl = document.getElementById('hlname');
+  var hd = document.getElementById('hldescr');
+  var nh = document.getElementById('nhits');
+  if (v === '0') { hl.disabled=true; hd.disabled=true; nh.disabled=true; }
+  else if (v === '1') { hl.disabled=false; hd.disabled=false; nh.disabled=false; }
+  else { hl.disabled=false; hd.disabled=false; nh.disabled=true; }
+}
+</script>
+<?php include __DIR__ . '/../layout/footer.php'; ?>

@@ -1,0 +1,17 @@
+<?php include __DIR__ . '/../layout/header.php'; ?>
+<div class="container">
+  <h1>Edit Plate Set PS-<?= htmlspecialchars($psid) ?></h1><br>
+  <form action="/plateset/editaction" method="get">
+    <div class="form-group">
+      <label for="psname">Plate Set Name:</label>
+      <input type="text" class="form-control" id="psname" name="psname" value="<?= $name ?>">
+    </div>
+    <div class="form-group">
+      <label for="descr">Description:</label>
+      <input type="text" class="form-control" id="descr" name="descr" value="<?= $descr ?>">
+    </div>
+    <input id="psid" name="psid" type="hidden" value="<?= htmlspecialchars($psid) ?>">
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+<?php include __DIR__ . '/../layout/footer.php'; ?>
